@@ -1,0 +1,268 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #0C0C0C;
+  --foreground: #D7E2EA;
+  --card: #0C0C0C;
+  --card-foreground: #D7E2EA;
+  --popover: #0C0C0C;
+  --popover-foreground: #D7E2EA;
+  --primary: #D7E2EA;
+  --primary-foreground: #0C0C0C;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #D7E2EA;
+  --muted: #1a1a1a;
+  --muted-foreground: #8a9aa6;
+  --accent: #1a1a1a;
+  --accent-foreground: #D7E2EA;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: rgba(215, 226, 234, 0.15);
+  --input: rgba(215, 226, 234, 0.15);
+  --ring: #D7E2EA;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: 'Arial Black', 'Arial Narrow', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+html, body, #root {
+  background: #0C0C0C;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.hero-heading {
+  background:
+    linear-gradient(180deg, #EEF7FF 0%, #9DACB9 42%, #37424F 100%),
+    linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.9) 42%, transparent 58%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0;
+  text-shadow: 0 22px 90px rgba(160, 184, 204, 0.22);
+}
+
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(57, 75, 91, 0.5), transparent 28%),
+    radial-gradient(circle at 12% 82%, rgba(140, 80, 58, 0.16), transparent 24%),
+    linear-gradient(180deg, #10161c 0%, #080b0f 42%, #050607 100%);
+}
+
+.hero-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at center, black 0%, transparent 68%);
+  opacity: 0.34;
+}
+
+.hero-sheen-field {
+  position: absolute;
+  inset: -24% -34% 10%;
+  z-index: -2;
+  overflow: hidden;
+  filter: saturate(1.08);
+  pointer-events: none;
+}
+
+.hero-sheen-field span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(96vw, 1180px);
+  height: clamp(120px, 16vw, 220px);
+  border-radius: 999px;
+  border: 1px solid rgba(230, 242, 255, 0.16);
+  background:
+    radial-gradient(ellipse at 36% 24%, rgba(235, 246, 255, 0.36), transparent 38%),
+    linear-gradient(100deg, transparent 0%, rgba(210, 229, 244, 0.16) 30%, rgba(92, 112, 128, 0.36) 52%, rgba(226, 169, 135, 0.13) 68%, transparent 100%);
+  box-shadow:
+    0 0 46px rgba(190, 216, 245, 0.12),
+    inset 0 16px 44px rgba(255, 255, 255, 0.05);
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+  animation: hero-light-trail 14s ease-in-out infinite;
+}
+
+.hero-sheen-field span:nth-child(1) {
+  --x1: -58%;
+  --y1: -62%;
+  --x2: -51%;
+  --y2: -54%;
+  --r1: -14deg;
+  --r2: -9deg;
+}
+
+.hero-sheen-field span:nth-child(2) {
+  --x1: -42%;
+  --y1: -34%;
+  --x2: -49%;
+  --y2: -27%;
+  --r1: 10deg;
+  --r2: 16deg;
+  width: min(82vw, 1080px);
+  opacity: 0.78;
+  animation-delay: -3s;
+}
+
+.hero-sheen-field span:nth-child(3) {
+  --x1: -53%;
+  --y1: 2%;
+  --x2: -46%;
+  --y2: 8%;
+  --r1: -5deg;
+  --r2: -11deg;
+  width: min(92vw, 1180px);
+  opacity: 0.62;
+  animation-delay: -6.2s;
+}
+
+.hero-sheen-field span:nth-child(4) {
+  --x1: -68%;
+  --y1: 24%;
+  --x2: -60%;
+  --y2: 17%;
+  --r1: 16deg;
+  --r2: 9deg;
+  width: min(74vw, 980px);
+  opacity: 0.46;
+  animation-delay: -1.6s;
+}
+
+.hero-sheen-field span:nth-child(5) {
+  --x1: -34%;
+  --y1: -78%;
+  --x2: -43%;
+  --y2: -70%;
+  --r1: 24deg;
+  --r2: 30deg;
+  width: min(64vw, 840px);
+  opacity: 0.42;
+  animation-delay: -8.8s;
+}
+
+.hero-face-shell {
+  border-radius: 44% 44% 48% 48%;
+  filter:
+    drop-shadow(0 34px 70px rgba(0, 0, 0, 0.62))
+    drop-shadow(0 0 70px rgba(135, 166, 191, 0.18));
+}
+
+.hero-face-shell::before {
+  content: "";
+  position: absolute;
+  inset: 11% 6% 8%;
+  z-index: -1;
+  border-radius: 45%;
+  background: radial-gradient(circle, rgba(176, 207, 231, 0.24), transparent 66%);
+  filter: blur(32px);
+}
+
+.hero-face-image {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+@keyframes hero-light-trail {
+  0%, 100% {
+    opacity: 0.42;
+    filter: blur(0px) brightness(0.92);
+    transform: translate3d(var(--x1), var(--y1), 0) rotate(var(--r1)) scale(0.98);
+  }
+  45% {
+    opacity: 0.78;
+    filter: blur(0.2px) brightness(1.14);
+    transform: translate3d(var(--x2), var(--y2), 0) rotate(var(--r2)) scale(1.03);
+  }
+  70% {
+    opacity: 0.55;
+    filter: blur(0px) brightness(1.03);
+    transform: translate3d(calc(var(--x1) + 4%), calc(var(--y1) - 3%), 0) rotate(calc(var(--r1) - 3deg)) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-sheen-field {
+    inset: -12% -90% 26%;
+  }
+
+  .hero-stage::after {
+    background-size: 48px 48px;
+  }
+}
