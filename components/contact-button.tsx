@@ -1,5 +1,3 @@
-"use client"
-
 interface ContactButtonProps {
   className?: string
 }

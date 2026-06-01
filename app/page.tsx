@@ -1,5 +1,3 @@
-"use client"
-
 import { HeroSection } from "@/components/sections/hero-section"
 import { MarqueeSection } from "@/components/sections/marquee-section"
 import { AboutSection } from "@/components/sections/about-section"

@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useRef } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 
@@ -29,27 +30,39 @@ export function MarqueeSection() {
     >
       <motion.div className="mb-3 flex gap-3 will-change-transform" style={{ x: rowOneX }}>
         {[...projectImages, ...projectImages].map((src, i) => (
-          <img
+          <div
             key={`row1-${i}`}
-            src={src}
-            alt="Project preview"
-            className="h-[190px] w-[300px] flex-shrink-0 rounded-xl object-cover sm:h-[230px] sm:w-[370px] md:h-[260px] md:w-[420px]"
-            loading={i < 3 ? "eager" : "lazy"}
-            decoding="async"
-          />
+            className="relative h-[190px] w-[300px] flex-shrink-0 overflow-hidden rounded-xl sm:h-[230px] sm:w-[370px] md:h-[260px] md:w-[420px]"
+          >
+            <Image
+              src={src}
+              alt="Project preview"
+              fill
+              className="object-cover"
+              loading="lazy"
+              sizes="(max-width: 640px) 300px, (max-width: 1024px) 370px, 420px"
+              priority={false}
+            />
+          </div>
         ))}
       </motion.div>
 
       <motion.div className="flex gap-3 will-change-transform" style={{ x: rowTwoX }}>
         {[...projectImages].reverse().concat(projectImages).map((src, i) => (
-          <img
+          <div
             key={`row2-${i}`}
-            src={src}
-            alt="Project preview"
-            className="h-[190px] w-[300px] flex-shrink-0 rounded-xl object-cover sm:h-[230px] sm:w-[370px] md:h-[260px] md:w-[420px]"
-            loading="lazy"
-            decoding="async"
-          />
+            className="relative h-[190px] w-[300px] flex-shrink-0 overflow-hidden rounded-xl sm:h-[230px] sm:w-[370px] md:h-[260px] md:w-[420px]"
+          >
+            <Image
+              src={src}
+              alt="Project preview"
+              fill
+              className="object-cover"
+              loading="lazy"
+              sizes="(max-width: 640px) 300px, (max-width: 1024px) 370px, 420px"
+              priority={false}
+            />
+          </div>
         ))}
       </motion.div>
     </section>

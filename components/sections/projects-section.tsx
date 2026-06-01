@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useRef } from "react"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
@@ -90,16 +91,20 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
         </div>
       </motion.div>
 
-      <div className="min-h-[220px] overflow-hidden sm:min-h-[280px] md:min-h-[520px]">
-        <motion.img
+      <motion.div
+        className="relative min-h-[220px] overflow-hidden sm:min-h-[280px] md:min-h-[520px]"
+        style={{ y: imageY }}
+      >
+        <Image
           src={project.image}
           alt={`${project.name} preview`}
-          className="h-[114%] w-full object-cover"
-          style={{ y: imageY }}
+          fill
+          className="object-cover"
           loading={index === 0 ? "eager" : "lazy"}
-          decoding="async"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 620px"
+          priority={index === 0}
         />
-      </div>
+      </motion.div>
     </motion.article>
   )
 }
