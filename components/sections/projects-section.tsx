@@ -45,6 +45,19 @@ const projects = [
   },
   {
     number: "04",
+    category: "Flagship Launch",
+    name: "Karthikeya",
+    metric: "Premium showcase",
+    description:
+      "A bold digital showcase experience built to present a flagship brand with polished storytelling, refined visuals, and a high-conversion landing experience.",
+    tags: ["Next.js", "Launch Site", "Brand Story"],
+    image: "/karthikeya.png",
+    link: "https://karthikeya-site.vercel.app/",
+    tone: "#D4AF37",
+    accent: "gold" as const,
+  },
+  {
+    number: "05",
     category: "Finance Content",
     name: "Finverse Blog",
     metric: "Insightful content",
@@ -56,7 +69,7 @@ const projects = [
     tone: "#D9D6A8",
   },
   {
-    number: "05",
+    number: "06",
     category: "Lifestyle Commerce",
     name: "HHAY Store",
     metric: "Bag collection",
@@ -78,10 +91,15 @@ function ProjectCard({ project, index }: { project: (typeof projects)[number]; i
   const imageY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"])
   const contentY = useTransform(scrollYProgress, [0, 0.5, 1], [24, 0, -18])
 
+  const accentClasses =
+    project.accent === "gold"
+      ? "border-[#D4AF37]/60 bg-[linear-gradient(135deg,rgba(212,175,55,0.16),rgba(16,19,24,1))] shadow-[0_0_0_1px_rgba(212,175,55,0.35),0_24px_80px_rgba(0,0,0,0.34)]"
+      : "border-white/14 bg-[#101318] shadow-[0_24px_80px_rgba(0,0,0,0.34)]"
+
   return (
     <motion.article
       ref={cardRef}
-      className="group relative grid overflow-hidden rounded-[22px] border border-white/14 bg-[#101318] shadow-[0_24px_80px_rgba(0,0,0,0.34)] sm:rounded-[28px] md:min-h-[74svh] md:grid-cols-[0.95fr_1.05fr]"
+      className={`group relative grid overflow-hidden rounded-[22px] border sm:rounded-[28px] md:min-h-[74svh] md:grid-cols-[0.95fr_1.05fr] ${accentClasses}`}
       initial={{ opacity: 0, y: 54, scale: 0.975 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, amount: 0.24, margin: "-10% 0px -10% 0px" }}
