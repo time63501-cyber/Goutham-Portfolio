@@ -15,7 +15,7 @@ const projects = [
     description:
       "A premium gifting and floral experience for Hyderabad, blending elegant arrangements, surprise boxes, and culture-rich presentation into a memorable online storefront.",
     tags: ["Next.js", "E-commerce", "Brand Design"],
-    image: "/project-1.png",
+    image: "https://image.thum.io/get/width/1200/crop/1200/https://florabelle-gifts.vercel.app/",
     link: "https://florabelle-gifts.vercel.app/",
     tone: "#F4C48A",
   },
@@ -51,7 +51,7 @@ const projects = [
     description:
       "A bold digital showcase experience built to present a flagship brand with polished storytelling, refined visuals, and a high-conversion landing experience.",
     tags: ["Next.js", "Launch Site", "Brand Story"],
-    image: "/karthikeya.png",
+    image: "https://image.thum.io/get/width/1200/crop/1200/https://karthikeya-site.vercel.app/",
     link: "https://karthikeya-site.vercel.app/",
     tone: "#D4AF37",
     accent: "gold" as const,
