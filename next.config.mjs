@@ -13,6 +13,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "shrug-person-78902957.figma.site",
       },
+      {
+        protocol: "https",
+        hostname: "image.thum.io",
+      },
     ],
   },
 }

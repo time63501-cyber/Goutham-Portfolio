@@ -9,39 +9,67 @@ import { FadeIn } from "@/components/fade-in"
 const projects = [
   {
     number: "01",
-    category: "Launch Build",
-    name: "Optics Club Website",
-    metric: "+38% inquiry rate",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=820&fit=crop&auto=format",
-    tone: "#9CB8D2",
+    category: "Brand Experience",
+    name: "Florabelle Gifts",
+    metric: "Curated gifting",
+    description:
+      "A premium gifting and floral experience for Hyderabad, blending elegant arrangements, surprise boxes, and culture-rich presentation into a memorable online storefront.",
+    tags: ["Next.js", "E-commerce", "Brand Design"],
+    image: "/project-1.png",
+    link: "https://florabelle-gifts.vercel.app/",
+    tone: "#F4C48A",
   },
   {
     number: "02",
-    category: "Commerce",
-    name: "E-Commerce Platform",
-    metric: "2.1s first load",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=820&fit=crop&auto=format",
-    tone: "#D6A37E",
+    category: "Personal Branding",
+    name: "Resume Site Sample",
+    metric: "Clean storytelling",
+    description:
+      "A polished, modern resume website that turns personal achievements into a crisp digital narrative for recruiters and clients.",
+    tags: ["React", "Portfolio", "UI/UX"],
+    image: "/project-2.png",
+    link: "https://resume-site-sample.vercel.app/",
+    tone: "#9CB8D2",
   },
   {
     number: "03",
-    category: "Automation",
-    name: "AI Workflow Suite",
-    metric: "14 hrs saved weekly",
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=820&fit=crop&auto=format",
+    category: "Creative Portfolio",
+    name: "# Selene Yu's",
+    metric: "Visual-first presence",
+    description:
+      "A high-impact portfolio experience designed to showcase work with bold visuals, smooth motion, and a refined digital identity.",
+    tags: ["Next.js", "Animation", "Personal Brand"],
+    image: "/project-3.png",
+    link: "https://goutham-avvaru-portfolio.vercel.app/",
     tone: "#B7D7C2",
   },
   {
     number: "04",
-    category: "Product",
-    name: "Scanner App",
-    metric: "4-step flow",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200&h=820&fit=crop&auto=format",
+    category: "Finance Content",
+    name: "Finverse Blog",
+    metric: "Insightful content",
+    description:
+      "A finance-focused blog that turns complex market ideas into accessible, search-friendly content for curious readers and aspiring investors.",
+    tags: ["Blog", "SEO", "Finance"],
+    image: "https://image.thum.io/get/width/1200/crop/1200/https://www.finverse.blog/",
+    link: "https://www.finverse.blog/",
     tone: "#D9D6A8",
+  },
+  {
+    number: "05",
+    category: "Lifestyle Commerce",
+    name: "HHAY Store",
+    metric: "Bag collection",
+    description:
+      "A modern bag collection storefront crafted to highlight premium accessories with a clean browsing experience and elegant product presentation.",
+    tags: ["E-commerce", "Storefront", "Lifestyle"],
+    image: "https://image.thum.io/get/width/1200/crop/1200/https://hhay-site.vercel.app/",
+    link: "https://hhay-site.vercel.app/",
+    tone: "#D6A37E",
   },
 ]
 
-function ProjectCard({ project, index }: { project: typeof projects[0]; index: number }) {
+function ProjectCard({ project, index }: { project: (typeof projects)[number]; index: number }) {
   const cardRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -53,13 +81,16 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
   return (
     <motion.article
       ref={cardRef}
-      className="group grid overflow-hidden rounded-[22px] border border-white/14 bg-[#101318] shadow-[0_24px_80px_rgba(0,0,0,0.34)] sm:rounded-[28px] md:min-h-[74svh] md:grid-cols-[0.9fr_1.1fr]"
+      className="group relative grid overflow-hidden rounded-[22px] border border-white/14 bg-[#101318] shadow-[0_24px_80px_rgba(0,0,0,0.34)] sm:rounded-[28px] md:min-h-[74svh] md:grid-cols-[0.95fr_1.05fr]"
       initial={{ opacity: 0, y: 54, scale: 0.975 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: false, amount: 0.24, margin: "-10% 0px -10% 0px" }}
+      whileHover={{ y: -8, scale: 1.01, transition: { duration: 0.2, ease: "easeOut" } }}
       transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1], delay: index * 0.03 }}
       style={{ contentVisibility: "auto", containIntrinsicSize: "760px" }}
     >
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/12 via-white/0 to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+
       <motion.div
         className="flex min-h-[260px] flex-col justify-between p-5 sm:min-h-[360px] sm:p-7 md:min-h-[520px] md:p-9"
         style={{ y: contentY }}
@@ -81,11 +112,23 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
           <h3 className="max-w-xl text-[2.15rem] font-black uppercase leading-[0.95] text-[#D7E2EA] sm:text-6xl">
             {project.name}
           </h3>
+          <p className="mt-4 max-w-xl text-sm leading-7 text-white/70">{project.description}</p>
+
+          <div className="mt-4 flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-white/65">
+                {tag}
+              </span>
+            ))}
+          </div>
+
           <a
-            href="#contact"
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-6 inline-flex items-center gap-2 text-xs font-black uppercase text-white/68 transition duration-300 hover:text-white"
           >
-            Build something like this
+            Visit project
             <ArrowUpRight size={16} className="transition duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
@@ -95,15 +138,17 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
         className="relative min-h-[220px] overflow-hidden sm:min-h-[280px] md:min-h-[520px]"
         style={{ y: imageY }}
       >
-        <Image
-          src={project.image}
-          alt={`${project.name} preview`}
-          fill
-          className="object-cover"
-          loading={index === 0 ? "eager" : "lazy"}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 620px"
-          priority={index === 0}
-        />
+        <motion.div whileHover={{ scale: 1.04, rotate: -0.6 }} transition={{ duration: 0.35 }} className="absolute inset-0">
+          <Image
+            src={project.image}
+            alt={`${project.name} preview`}
+            fill
+            className="object-cover"
+            loading={index === 0 ? "eager" : "lazy"}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 620px"
+            priority={index === 0}
+          />
+        </motion.div>
       </motion.div>
     </motion.article>
   )

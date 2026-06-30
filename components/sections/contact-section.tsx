@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Twitter } from "lucide-react"
+import { Mail, Phone } from "lucide-react"
 
 export function ContactSection() {
   return (
@@ -15,35 +15,22 @@ export function ContactSection() {
         a powerful app, or intelligent automation - I&apos;m here to help.
       </p>
 
-      <a
-        href="mailto:hello@yourname.com"
-        className="mb-12 flex max-w-full items-center justify-center gap-3 break-all text-center text-[1.05rem] font-medium text-[#D7E2EA] transition-opacity hover:opacity-70 min-[380px]:text-xl sm:mb-20 sm:text-2xl md:text-3xl"
-      >
-        <Mail className="h-6 w-6 flex-shrink-0 sm:h-8 sm:w-8" />
-        hello@yourname.com
-      </a>
-
-      <div className="flex items-center gap-7 sm:gap-8">
+      <div className="mb-12 flex flex-col items-center justify-center gap-4 text-center sm:mb-20">
         <a
-          href="#"
-          className="text-[#D7E2EA] transition-opacity hover:opacity-70"
-          aria-label="GitHub"
+          href="mailto:avvarugoutham07@gmail.com"
+          className="flex items-center gap-3 break-all text-[1.05rem] font-medium text-[#D7E2EA] transition-opacity hover:opacity-70 min-[380px]:text-xl sm:text-2xl md:text-3xl"
         >
-          <Github className="h-7 w-7 sm:h-8 sm:w-8" />
+          <Mail className="h-6 w-6 flex-shrink-0 sm:h-8 sm:w-8" />
+          avvarugoutham07@gmail.com
         </a>
         <a
-          href="#"
-          className="text-[#D7E2EA] transition-opacity hover:opacity-70"
-          aria-label="LinkedIn"
+          href="https://wa.me/9663654496"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-3 text-[1.05rem] font-medium text-[#D7E2EA] transition-opacity hover:opacity-70 min-[380px]:text-xl sm:text-2xl md:text-3xl"
         >
-          <Linkedin className="h-7 w-7 sm:h-8 sm:w-8" />
-        </a>
-        <a
-          href="#"
-          className="text-[#D7E2EA] transition-opacity hover:opacity-70"
-          aria-label="Twitter"
-        >
-          <Twitter className="h-7 w-7 sm:h-8 sm:w-8" />
+          <Phone className="h-6 w-6 flex-shrink-0 sm:h-8 sm:w-8" />
+          +91 96636 54496
         </a>
       </div>
 

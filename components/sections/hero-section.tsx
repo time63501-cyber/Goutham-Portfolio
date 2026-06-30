@@ -9,7 +9,6 @@ import { FadeIn } from "@/components/fade-in"
 
 const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Price", href: "#services" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ]
